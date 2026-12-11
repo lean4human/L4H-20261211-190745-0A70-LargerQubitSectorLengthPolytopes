@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-190745-0A70-LargerQubitSectorLengthPolytopes",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a unit vector $\\psi\\in(\\mathbb C^2)^{\\otimes N}$, put $\\rho_\\psi=\\lvert\\psi\\rangle\\langle\\psi\\rvert$. For $m=1,\\ldots,N$, define its sector length by\n$$\nS_m(\\psi)=\\sum_{\\substack{\\mu\\in\\{0,1,2,3\\}^{N}\\\\\\operatorname{wt}(\\mu)=m}}\n\\bigl(\\operatorname{Tr}(\\rho_\\psi\\sigma_\\mu)\\bigr)^2,\\qquad\n\\sigma_\\mu=\\bigotimes_{i=1}^{N}\\sigma_{\\mu_i}.\n$$\nHere $\\sigma_0=I$ and $\\sigma_1,\\sigma_2,\\sigma_3$ are the Pauli matrices $X,Y,Z$, respectively. The weight $\\operatorname{wt}(\\mu)$ is the number of nonzero entries of $\\mu$.\n\nLet $\\mathcal S_N\\subseteq\\mathbb R^N$ be the set of all vectors $(S_1(\\psi),\\ldots,S_N(\\psi))$ as $\\psi$ ranges over all unit vectors in $(\\mathbb C^2)^{\\otimes N}$. For every integer $N\\ge 6$, is there a finite set $V_N\\subseteq\\mathbb R^N$ such that $\\mathcal S_N=\\operatorname{conv}(V_N)$?",
+          "title": "Are pure-state sector-length ranges polytopes for larger qubit systems?",
+          "value": "A positive answer would give a finite vertex description of each pure-state sector-length range in the stated scope and reduce the optimization of linear functionals on that range to its vertices."
+        },
+        "zh": {
+          "statement": "给定单位向量 $\\psi\\in(\\mathbb C^2)^{\\otimes N}$，令 $\\rho_\\psi=\\lvert\\psi\\rangle\\langle\\psi\\rvert$。对 $m=1,\\ldots,N$，定义扇区长度\n$$\nS_m(\\psi)=\\sum_{\\substack{\\mu\\in\\{0,1,2,3\\}^{N}\\\\\\operatorname{wt}(\\mu)=m}}\n\\bigl(\\operatorname{Tr}(\\rho_\\psi\\sigma_\\mu)\\bigr)^2,\\qquad\n\\sigma_\\mu=\\bigotimes_{i=1}^{N}\\sigma_{\\mu_i}.\n$$\n这里 $\\sigma_0=I$，$\\sigma_1,\\sigma_2,\\sigma_3$ 分别为泡利矩阵 $X,Y,Z$。权重 $\\operatorname{wt}(\\mu)$ 是 $\\mu$ 中非零项的个数。\n\n令 $\\mathcal S_N\\subseteq\\mathbb R^N$ 为 $\\psi$ 遍历 $(\\mathbb C^2)^{\\otimes N}$ 中所有单位向量时得到的向量 $(S_1(\\psi),\\ldots,S_N(\\psi))$ 的集合。对每个整数 $N\\ge 6$，是否存在有限点集 $V_N\\subseteq\\mathbb R^N$，使得 $\\mathcal S_N=\\operatorname{conv}(V_N)$？",
+          "title": "更大量子比特系统的纯态扇区长度可达域是否均为多面体？",
+          "value": "若答案为肯定，范围内每个纯态扇区长度可达域都可用有限个顶点描述，域上线性函数的极值可通过检查顶点求得。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Eduardo Serrano-Ensástiga",
+          "Olivier Giraud",
+          "John Martin"
+        ],
+        "locator": "Page fourteen, first paragraph of Section Seven, Conclusions, where the authors ask whether the sector-length range continues to form a polytope for larger systems.",
+        "path": "README.md",
+        "prior_credit": "Serrano-Ensástiga, Giraud and Martin construct an outer polytope for the sector-length range in Theorem One, then ask whether the actual pure-state range is itself a polytope for larger systems.",
+        "revision": "914141e1123405b3cb3130f12e717174ae7186fa",
+        "sha256": "92e6cdfcdb91c8ea81abf9a4d0bb70c1a15cba506236b444ee63a25f63f927cc"
+      },
+      "state": "preparing",
+      "target_digest": "7944cfd8c0892a9252590315ae118be74e228e5ec3677f132347192ec6a2e394"
+    }
+  }
 }
