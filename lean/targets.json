@@ -24,6 +24,30 @@
           "value": "若答案为肯定，范围内每个纯态扇区长度可达域都可用有限个顶点描述，域上线性函数的极值可通过检查顶点求得。"
         }
       },
+      "review": {
+        "boundary_cases": "The threshold includes six qubits. Sector orders one and the full system size are included. Normalization fixes the omitted order zero.",
+        "correspondence": {
+          "conclusion": "For every qubit count of at least six the actual range equals the real convex hull of a finite set that can depend on the qubit count.",
+          "correspondence": "Computational basis amplitudes encode the vector. Expanding the trace gives the conjugate-amplitude contraction with tensor matrix entries. Taking the real part preserves the real coefficient.",
+          "definitions": "The paper uses tensor Pauli words, the number of nonidentity factors as weight, and the sum of squared real trace coefficients at each order. The range records the positive orders of one pure state.",
+          "hypotheses": "The states are normalized and pure, and each sector is formed on the full system. The positive sector orders end at the system size.",
+          "reviewer": "site-review-qYGgTecTSH-99KjT866EiYp95I354c1x1bOufQ5GqFo",
+          "scope": "The general question starts at six qubits. The five-qubit equality with a specified polytope and the conjecture about the bipartition minimum have separate mathematical conclusions.",
+          "source_statement": "The opening paragraph of the conclusion asks whether the pure-state sector-length range continues to form a polytope for larger systems. The adjacent threshold and the explicit six-qubit instance fix the scope."
+        },
+        "dependencies": "Equations One, Two and Four define the Pauli strings and sector lengths, and Equation Twenty-One defines the range. Lean uses finite sums, complex numbers and the real convex hull.",
+        "domains": "The system size and sector orders are integers, the amplitudes are complex, and sector vectors and their convex hull are real. Binary words index the basis configurations, and Pauli words have four labels per site.",
+        "evidence": {
+          "audit_sha256": "d7fb6167a83c7cac52755680a3271b4a7eb852d0f94781820f242d91851ced49",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c30c03cc8a83eeff56c94fc5aa50ddc34e056256f9a0519a3c0a789048bdc585"
+        },
+        "nonvacuity": "The computational basis vector supported on the all-zero configuration is normalized for every system size. Its sector vector lies in the range.",
+        "preparer": "site-publication-914141e1123405b3cb3130f12e717174ae7186fa",
+        "reviewer": "site-review-qYGgTecTSH-99KjT866EiYp95I354c1x1bOufQ5GqFo",
+        "source_sha256": "92e6cdfcdb91c8ea81abf9a4d0bb70c1a15cba506236b444ee63a25f63f927cc",
+        "target_digest": "7944cfd8c0892a9252590315ae118be74e228e5ec3677f132347192ec6a2e394"
+      },
       "source": {
         "authors": [
           "Eduardo Serrano-Ensástiga",
@@ -36,7 +60,7 @@
         "revision": "914141e1123405b3cb3130f12e717174ae7186fa",
         "sha256": "92e6cdfcdb91c8ea81abf9a4d0bb70c1a15cba506236b444ee63a25f63f927cc"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7944cfd8c0892a9252590315ae118be74e228e5ec3677f132347192ec6a2e394"
     }
   }
