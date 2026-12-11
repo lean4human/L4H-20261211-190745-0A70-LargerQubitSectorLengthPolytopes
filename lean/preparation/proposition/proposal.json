@@ -1,0 +1,101 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a unit vector $\\psi\\in(\\mathbb C^2)^{\\otimes N}$, put $\\rho_\\psi=\\lvert\\psi\\rangle\\langle\\psi\\rvert$.",
+      "id": "normalized_pure_states",
+      "lean_fragment": "      {s | ∃ ψ : (Fin n → Fin 2) → ℂ,\n        (∑ x : Fin n → Fin 2, ‖ψ x‖ ^ 2) = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\sigma_\\mu=\\bigotimes_{i=1}^{N}\\sigma_{\\mu_i}.\n$$\nHere $\\sigma_0=I$ and $\\sigma_1,\\sigma_2,\\sigma_3$ are the Pauli matrices $X,Y,Z$, respectively. The weight $\\operatorname{wt}(\\mu)$ is the number of nonzero entries of $\\mu$.",
+      "id": "pauli_words",
+      "lean_fragment": "  let pauliEntry (a : Fin 4) (x y : Fin 2) : ℂ :=\n    if a = 0 then\n      if x = y then 1 else 0\n    else if a = 1 then\n      if x = y then 0 else 1\n    else if a = 2 then\n      if x = y then 0 else if x = 0 then -Complex.I else Complex.I\n    else\n      if x = y then (if x = 0 then 1 else -1) else 0\n  ∀ n : ℕ, 6 ≤ n →\n    let sectorLength (ψ : (Fin n → Fin 2) → ℂ) (m : ℕ) : ℝ :=",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $m=1,\\ldots,N$, define its sector length by\n$$\nS_m(\\psi)=\\sum_{\\substack{\\mu\\in\\{0,1,2,3\\}^{N}\\\\\\operatorname{wt}(\\mu)=m}}\n\\bigl(\\operatorname{Tr}(\\rho_\\psi\\sigma_\\mu)\\bigr)^2,\\qquad",
+      "id": "sector_length_sum",
+      "lean_fragment": "      Finset.sum\n        (Finset.univ.filter fun word : Fin n → Fin 4 =>\n          (Finset.univ.filter fun i : Fin n => word i ≠ 0).card = m)\n        (fun word =>\n          (Complex.re (∑ x : Fin n → Fin 2, ∑ y : Fin n → Fin 2,\n            star (ψ x) * (∏ i : Fin n, pauliEntry (word i) (x i) (y i)) * ψ y)) ^ 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\mathcal S_N\\subseteq\\mathbb R^N$ be the set of all vectors $(S_1(\\psi),\\ldots,S_N(\\psi))$ as $\\psi$ ranges over all unit vectors in $(\\mathbb C^2)^{\\otimes N}$.",
+      "id": "simultaneous_range",
+      "lean_fragment": "    let sectorRange : Set (Fin n → ℝ) :=\n      {s | ∃ ψ : (Fin n → Fin 2) → ℂ,\n        (∑ x : Fin n → Fin 2, ‖ψ x‖ ^ 2) = 1 ∧\n          ∀ m : Fin n, s m = sectorLength ψ (m.val + 1)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every integer $N\\ge 6$, is there a finite set $V_N\\subseteq\\mathbb R^N$ such that $\\mathcal S_N=\\operatorname{conv}(V_N)$?",
+      "id": "universal_polytope_question",
+      "lean_fragment": "  ∀ n : ℕ, 6 ≤ n →\n    let sectorLength (ψ : (Fin n → Fin 2) → ℂ) (m : ℕ) : ℝ :=\n      Finset.sum\n        (Finset.univ.filter fun word : Fin n → Fin 4 =>\n          (Finset.univ.filter fun i : Fin n => word i ≠ 0).card = m)\n        (fun word =>\n          (Complex.re (∑ x : Fin n → Fin 2, ∑ y : Fin n → Fin 2,\n            star (ψ x) * (∏ i : Fin n, pauliEntry (word i) (x i) (y i)) * ψ y)) ^ 2)\n    let sectorRange : Set (Fin n → ℝ) :=\n      {s | ∃ ψ : (Fin n → Fin 2) → ℂ,\n        (∑ x : Fin n → Fin 2, ‖ψ x‖ ^ 2) = 1 ∧\n          ∀ m : Fin n, s m = sectorLength ψ (m.val + 1)}\n    ∃ vertices : Finset (Fin n → ℝ),\n      sectorRange = convexHull ℝ (vertices : Set (Fin n → ℝ))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-914141e1123405b3cb3130f12e717174ae7186fa",
+  "reading": {
+    "en": {
+      "contribution": "The formal target asks whether the full sector-length range of normalized pure states of every system of at least six qubits is the convex hull of a finite set of real vectors.",
+      "credit": "Eduardo Serrano-Ensástiga, Olivier Giraud and John Martin posed the general question in the first paragraph of their conclusions. Their Theorem One constructs a containing polytope, and their six-qubit discussion poses an explicit instance.",
+      "motivation": "Sector lengths gather correlations by the number of qubits on which a Pauli string acts nontrivially. A finite vertex description would let one optimize linear functionals on the pure-state range by checking its vertices.",
+      "statement": "For a unit vector $\\psi\\in(\\mathbb C^2)^{\\otimes N}$, put $\\rho_\\psi=\\lvert\\psi\\rangle\\langle\\psi\\rvert$. For $m=1,\\ldots,N$, define its sector length by\n$$\nS_m(\\psi)=\\sum_{\\substack{\\mu\\in\\{0,1,2,3\\}^{N}\\\\\\operatorname{wt}(\\mu)=m}}\n\\bigl(\\operatorname{Tr}(\\rho_\\psi\\sigma_\\mu)\\bigr)^2,\\qquad\n\\sigma_\\mu=\\bigotimes_{i=1}^{N}\\sigma_{\\mu_i}.\n$$\nHere $\\sigma_0=I$ and $\\sigma_1,\\sigma_2,\\sigma_3$ are the Pauli matrices $X,Y,Z$, respectively. The weight $\\operatorname{wt}(\\mu)$ is the number of nonzero entries of $\\mu$.\n\nLet $\\mathcal S_N\\subseteq\\mathbb R^N$ be the set of all vectors $(S_1(\\psi),\\ldots,S_N(\\psi))$ as $\\psi$ ranges over all unit vectors in $(\\mathbb C^2)^{\\otimes N}$. For every integer $N\\ge 6$, is there a finite set $V_N\\subseteq\\mathbb R^N$ such that $\\mathcal S_N=\\operatorname{conv}(V_N)$?",
+      "title": "Are pure-state sector-length ranges polytopes for larger qubit systems?"
+    },
+    "zh": {
+      "contribution": "形式化目标询问，对每个至少具有六个量子比特的系统，归一化纯态的全系统扇区长度可达域是否等于某个有限实向量集的凸包。",
+      "credit": "Eduardo Serrano-Ensástiga、Olivier Giraud 与 John Martin 在论文结论第一段提出一般问题。他们在定理一构造了包含可达域的多面体，并在六比特小节明确提出该特例。",
+      "motivation": "扇区长度按泡利串非平凡作用的比特数归纳量子关联。若纯态可达域有有限顶点描述，就可以通过检查其顶点求域上线性函数的极值。",
+      "statement": "给定单位向量 $\\psi\\in(\\mathbb C^2)^{\\otimes N}$，令 $\\rho_\\psi=\\lvert\\psi\\rangle\\langle\\psi\\rvert$。对 $m=1,\\ldots,N$，定义扇区长度\n$$\nS_m(\\psi)=\\sum_{\\substack{\\mu\\in\\{0,1,2,3\\}^{N}\\\\\\operatorname{wt}(\\mu)=m}}\n\\bigl(\\operatorname{Tr}(\\rho_\\psi\\sigma_\\mu)\\bigr)^2,\\qquad\n\\sigma_\\mu=\\bigotimes_{i=1}^{N}\\sigma_{\\mu_i}.\n$$\n这里 $\\sigma_0=I$，$\\sigma_1,\\sigma_2,\\sigma_3$ 分别为泡利矩阵 $X,Y,Z$。权重 $\\operatorname{wt}(\\mu)$ 是 $\\mu$ 中非零项的个数。\n\n令 $\\mathcal S_N\\subseteq\\mathbb R^N$ 为 $\\psi$ 遍历 $(\\mathbb C^2)^{\\otimes N}$ 中所有单位向量时得到的向量 $(S_1(\\psi),\\ldots,S_N(\\psi))$ 的集合。对每个整数 $N\\ge 6$，是否存在有限点集 $V_N\\subseteq\\mathbb R^N$，使得 $\\mathcal S_N=\\operatorname{conv}(V_N)$？",
+      "title": "更大量子比特系统的纯态扇区长度可达域是否均为多面体？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-190745-0A70-LargerQubitSectorLengthPolytopes",
+  "review_scope": {
+    "boundary_cases": "The threshold includes six qubits. Sector orders one and the full system size are included. Normalization fixes the omitted order zero.",
+    "correspondence": {
+      "conclusion": "For every qubit count of at least six the actual range equals the real convex hull of a finite set that can depend on the qubit count.",
+      "correspondence": "Computational basis amplitudes encode the vector. Expanding the trace gives the conjugate-amplitude contraction with tensor matrix entries. Taking the real part preserves the real coefficient.",
+      "definitions": "The paper uses tensor Pauli words, the number of nonidentity factors as weight, and the sum of squared real trace coefficients at each order. The range records the positive orders of one pure state.",
+      "hypotheses": "The states are normalized and pure, and each sector is formed on the full system. The positive sector orders end at the system size.",
+      "reviewer": "site-review-qYGgTecTSH-99KjT866EiYp95I354c1x1bOufQ5GqFo",
+      "scope": "The general question starts at six qubits. The five-qubit equality with a specified polytope and the conjecture about the bipartition minimum have separate mathematical conclusions.",
+      "source_statement": "The opening paragraph of the conclusion asks whether the pure-state sector-length range continues to form a polytope for larger systems. The adjacent threshold and the explicit six-qubit instance fix the scope."
+    },
+    "dependencies": "Equations One, Two and Four define the Pauli strings and sector lengths, and Equation Twenty-One defines the range. Lean uses finite sums, complex numbers and the real convex hull.",
+    "domains": "The system size and sector orders are integers, the amplitudes are complex, and sector vectors and their convex hull are real. Binary words index the basis configurations, and Pauli words have four labels per site.",
+    "nonvacuity": "The computational basis vector supported on the all-zero configuration is normalized for every system size. Its sector vector lies in the range.",
+    "preparer": "site-publication-914141e1123405b3cb3130f12e717174ae7186fa",
+    "reviewer": "site-review-qYGgTecTSH-99KjT866EiYp95I354c1x1bOufQ5GqFo",
+    "source_sha256": "92e6cdfcdb91c8ea81abf9a4d0bb70c1a15cba506236b444ee63a25f63f927cc",
+    "target_digest": "7944cfd8c0892a9252590315ae118be74e228e5ec3677f132347192ec6a2e394"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Eduardo Serrano-Ensástiga",
+      "Olivier Giraud",
+      "John Martin"
+    ],
+    "locator": "Page fourteen, first paragraph of Section Seven, Conclusions, where the authors ask whether the sector-length range continues to form a polytope for larger systems.",
+    "path": "README.md",
+    "prior_credit": "Serrano-Ensástiga, Giraud and Martin construct an outer polytope for the sector-length range in Theorem One, then ask whether the actual pure-state range is itself a polytope for larger systems.",
+    "revision": "914141e1123405b3cb3130f12e717174ae7186fa",
+    "sha256": "92e6cdfcdb91c8ea81abf9a4d0bb70c1a15cba506236b444ee63a25f63f927cc"
+  },
+  "source_digest": "92e6cdfcdb91c8ea81abf9a4d0bb70c1a15cba506236b444ee63a25f63f927cc",
+  "sources": {
+    "README.md": {
+      "sha256": "92e6cdfcdb91c8ea81abf9a4d0bb70c1a15cba506236b444ee63a25f63f927cc"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\ndef wishpool_target_prop : Prop :=\n  let pauliEntry (a : Fin 4) (x y : Fin 2) : ℂ :=\n    if a = 0 then\n      if x = y then 1 else 0\n    else if a = 1 then\n      if x = y then 0 else 1\n    else if a = 2 then\n      if x = y then 0 else if x = 0 then -Complex.I else Complex.I\n    else\n      if x = y then (if x = 0 then 1 else -1) else 0\n  ∀ n : ℕ, 6 ≤ n →\n    let sectorLength (ψ : (Fin n → Fin 2) → ℂ) (m : ℕ) : ℝ :=\n      Finset.sum\n        (Finset.univ.filter fun word : Fin n → Fin 4 =>\n          (Finset.univ.filter fun i : Fin n => word i ≠ 0).card = m)\n        (fun word =>\n          (Complex.re (∑ x : Fin n → Fin 2, ∑ y : Fin n → Fin 2,\n            star (ψ x) * (∏ i : Fin n, pauliEntry (word i) (x i) (y i)) * ψ y)) ^ 2)\n    let sectorRange : Set (Fin n → ℝ) :=\n      {s | ∃ ψ : (Fin n → Fin 2) → ℂ,\n        (∑ x : Fin n → Fin 2, ‖ψ x‖ ^ 2) = 1 ∧\n          ∀ m : Fin n, s m = sectorLength ψ (m.val + 1)}\n    ∃ vertices : Finset (Fin n → ℝ),\n      sectorRange = convexHull ℝ (vertices : Set (Fin n → ℝ))\n",
+    "state": "preparing",
+    "target_digest": "7944cfd8c0892a9252590315ae118be74e228e5ec3677f132347192ec6a2e394"
+  },
+  "target_id": "proposition"
+}

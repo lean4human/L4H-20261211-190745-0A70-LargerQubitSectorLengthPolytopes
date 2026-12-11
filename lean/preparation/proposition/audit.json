@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero amplitudes and states supported on a single basis configuration are included.",
+      "clause": "normalized_pure_states",
+      "conclusion": "Every normalized pure state admits a unit representative, and the computational basis yields exactly the amplitude function used in Lean.",
+      "definitions": "A function from binary configurations to complex amplitudes is a vector in the full tensor product, and its outer product is the pure state.",
+      "dependencies": "The correspondence uses the computational basis of the tensor product and the finite-dimensional description of normalized pure states.",
+      "hypotheses": "The sum of squared amplitude norms is one, which makes the rank-one outer product a density matrix of trace one.",
+      "nonvacuity": "The vector equal to one at the all-zero configuration and zero elsewhere satisfies the norm condition for every system in scope.",
+      "quantifiers": "For a fixed number of qubits, each membership statement uses one unit vector as a witness for the pure state.",
+      "scope_and_credit": "The three paper authors describe the pure-state density operator in Section Two and use it to define the numerical range.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Label zero contributes the identity. A word consisting entirely of zeros has weight zero.",
+      "clause": "pauli_words",
+      "conclusion": "The product of the corresponding single-site matrix entries is the matrix entry of the tensor string used in the expectation.",
+      "definitions": "The four branches give the identity, the bit-flip matrix, the Hermitian imaginary matrix, and the diagonal sign matrix in order.",
+      "dependencies": "The contraction takes products over the finite site set, and the weight is the cardinality of the sites with nonzero label.",
+      "hypotheses": "Each tensor Pauli string acts on the entire system, with one factor at each qubit selected by the word.",
+      "nonvacuity": "The identity and each of the three nonidentity labels are available at every position, including for a six-qubit word.",
+      "quantifiers": "The words assign one of four Pauli labels to each qubit. The row and column indices at each site are binary.",
+      "scope_and_credit": "The tensor convention is Equation One of the original paper, and Section Two defines weight by the number of nonidentity factors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first order has one nonidentity label per summand, and the last order has a nonidentity label at every site.",
+      "clause": "sector_length_sum",
+      "conclusion": "The expression squares each real expectation before summing and introduces no divisor.",
+      "definitions": "The trace of the pure density matrix multiplied by the Pauli word is the vector expectation. Hermiticity makes the expectation real.",
+      "dependencies": "Writing the tensor operator in the computational basis yields the finite double sum with one conjugated amplitude.",
+      "hypotheses": "The pure-state representative is normalized and the tensor has a factor at each qubit, with identity at positions outside its weight support.",
+      "nonvacuity": "Words of every stated weight exist by choosing the required number of sites and assigning nonidentity labels there.",
+      "quantifiers": "For each positive sector order through the system size, the sum runs over every Pauli word of exactly that weight.",
+      "scope_and_credit": "Equations Two and Four of the source provide the real coefficient and its unscaled sum of squares.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The initial index selects the first sector and the final index selects the full-weight sector. Normalization fixes the omitted zeroth sector.",
+      "clause": "simultaneous_range",
+      "conclusion": "The set collects actual simultaneously realizable full-system sector vectors.",
+      "definitions": "Real functions of the finite index give the coordinate space. The index value plus one gives the corresponding sector order.",
+      "dependencies": "The range uses the sector sum and amplitude normalization, with the zeroth-sector convention of Equation Six.",
+      "hypotheses": "The witness belongs to the full system and satisfies norm one. The range covers arbitrary pure states of that system.",
+      "nonvacuity": "The unit basis state supported at the all-zero configuration produces a point in the range for every system in scope.",
+      "quantifiers": "A real vector lies in the range exactly when a single normalized pure state yields all of its coordinates.",
+      "scope_and_credit": "Equation Twenty-One of the source identifies the actual pure-state range and fixes its coordinate convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Six is included and there is no upper bound on the system size. Section Four asks the six-qubit question explicitly.",
+      "clause": "universal_polytope_question",
+      "conclusion": "Set equality asks for both inclusions, including realization of every point of the hull by a normalized pure state.",
+      "definitions": "A polytope is expressed as the real convex hull of a finite subset of the sector coordinate space.",
+      "dependencies": "Theorem One constructs a containing polytope. Equality with some finite convex hull of real vectors is the remaining mathematical obligation.",
+      "hypotheses": "The threshold and the restriction to normalized pure states on the full system carry into the conclusion.",
+      "nonvacuity": "A unit basis state ensures a point in the range, which excludes the empty hull as a witness. A lower-dimensional hull is allowed.",
+      "quantifiers": "The outer universal quantifier binds the natural qubit count with a lower bound of six. A finite generating set is chosen for each such count.",
+      "scope_and_credit": "The three authors pose the general question in the conclusion. Their five-qubit conjecture and their bipartition conjecture have separate source locations.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c30c03cc8a83eeff56c94fc5aa50ddc34e056256f9a0519a3c0a789048bdc585",
+  "repository": "lean4human/L4H-20261211-190745-0A70-LargerQubitSectorLengthPolytopes",
+  "reviewer_operation": "site-review-qYGgTecTSH-99KjT866EiYp95I354c1x1bOufQ5GqFo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The opening paragraph of the conclusion supplies the question and threshold, and the six-qubit subsection explicitly confirms the boundary case. Equations One, Two, Four and Twenty-One supply the Pauli tensor convention, real trace coefficients, fixed-weight sums, and simultaneous range over full-system pure states. The frozen target retains the universal system size, lets the finite generating set depend on that size, and requires equality with its real convex hull. Theorem One establishes a containing polytope. The related conjectures and the research direction about the origin of additional constraints each have their own source scope.",
+  "source_digest": "92e6cdfcdb91c8ea81abf9a4d0bb70c1a15cba506236b444ee63a25f63f927cc",
+  "target_id": "proposition"
+}
